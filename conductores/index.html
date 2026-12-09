@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
+  <meta name="theme-color" content="#101B32">
   <!--
     If you are serving your web app in a path other than the root, change the
     href value below to reflect the base path you are serving from.
@@ -45,6 +46,56 @@
   <link rel="manifest" href="manifest.json">
 </head>
 <body>
+  <!-- Pantalla de carga RUMBI: la mascota da botes mientras se descarga la app.
+       Se quita sola cuando la app ya se ve (ver flutter_bootstrap.js). -->
+  <style>
+    #rumbi-carga{position:fixed;inset:0;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;
+      background:radial-gradient(circle at 50% 38%,#1D2E52 0,#101B32 60%,#0A1222 100%);transition:opacity .35s ease;
+      font-family:-apple-system,'Montserrat',Arial,sans-serif;color:#fff}
+    #rumbi-carga.fuera{opacity:0;pointer-events:none}
+    #rumbi-carga .escena{position:relative;width:140px;height:200px}
+    #rumbi-carga .mascota{position:absolute;left:12px;bottom:6px;width:116px;height:118px;filter:drop-shadow(0 0 18px rgba(255,121,31,.55)) drop-shadow(0 6px 6px rgba(0,0,0,.4));transform-origin:50% 100%;
+      animation:rumbi-bote .9s infinite}
+    #rumbi-carga .sombra{position:absolute;left:50%;bottom:0;width:76px;height:11px;margin-left:-38px;border-radius:50%;
+      background:#000;opacity:.35;animation:rumbi-sombra .9s infinite}
+    #rumbi-carga .puntos{display:flex;gap:9px;margin-top:16px}
+    #rumbi-carga .puntos i{width:12px;height:12px;border-radius:50%;background:#FF791F;box-shadow:0 0 10px #FF791F99;
+      animation:rumbi-punto 1.2s infinite}
+    #rumbi-carga .puntos i:nth-child(2){background:#FFC247;box-shadow:0 0 10px #FFC24799;animation-delay:.22s}
+    #rumbi-carga .puntos i:nth-child(3){animation-delay:.44s}
+    #rumbi-carga p{margin:14px 0 0;font-weight:800;font-style:italic;font-size:18px}
+    @keyframes rumbi-bote{
+      0%,100%{transform:translateY(0) scale(1.16,.82);animation-timing-function:cubic-bezier(.33,0,.67,1)}
+      12%{transform:translateY(-14px) scale(.96,1.07);animation-timing-function:cubic-bezier(.2,.6,.4,1)}
+      50%{transform:translateY(-62px) scale(1,1);animation-timing-function:cubic-bezier(.6,0,.8,.4)}
+      88%{transform:translateY(-14px) scale(.96,1.07)}}
+    @keyframes rumbi-sombra{0%,100%{transform:scale(1);opacity:.35}50%{transform:scale(.55);opacity:.14}}
+    @keyframes rumbi-punto{0%,50%,100%{transform:translateY(0);opacity:.4}25%{transform:translateY(-7px);opacity:1}}
+    @media (prefers-reduced-motion:reduce){#rumbi-carga .mascota,#rumbi-carga .sombra{animation:none}}
+  </style>
+  <div id="rumbi-carga" role="status" aria-label="Cargando RUMBI">
+    <div class="escena">
+      <div class="sombra"></div>
+      <!-- MASCOTA -->
+<svg class="mascota" aria-hidden="true" viewBox="24 40 252 256"><defs><radialGradient id="gel" cx=".38" cy=".28" r=".85"><stop offset="0" stop-color="#FFE3A3"/><stop offset=".45" stop-color="#FFB054"/><stop offset=".85" stop-color="#FF791F"/><stop offset="1" stop-color="#E85A0C"/></radialGradient>
+ <linearGradient id="pin" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFC247"/><stop offset="1" stop-color="#FF791F"/></linearGradient>
+ <radialGradient id="panza" cx=".5" cy=".4" r=".6"><stop offset="0" stop-color="#FFF6E2" stop-opacity=".9"/><stop offset="1" stop-color="#FFE3A3" stop-opacity="0"/></radialGradient></defs>
+<g>
+ <path d="M150,72 C150,54 172,46 180,60 C188,74 168,84 160,74" fill="none" stroke="#FFB054" stroke-width="11" stroke-linecap="round"/>
+ <ellipse cx="124" cy="282" rx="19" ry="10" fill="#E85A0C"/><ellipse cx="176" cy="282" rx="19" ry="10" fill="#E85A0C"/>
+ <path d="M150,272 C132,268 116,262 104,252 C96,258 86,256 84,246 C70,232 62,200 62,162 A88,88 0 1 1 238,162 C238,200 230,232 216,246 C214,256 204,258 196,252 C184,262 168,268 150,272 Z" fill="url(#gel)" stroke="#E85A0C" stroke-width="3"/>
+ <circle cx="150" cy="96" r="0" fill="none"/>
+ <path d="M62,200 C42,206 34,228 46,238" fill="none" stroke="#FF9A3D" stroke-width="17" stroke-linecap="round"/><path d="M238,190 C260,178 266,156 254,144" fill="none" stroke="#FF9A3D" stroke-width="17" stroke-linecap="round"/>
+ <ellipse cx="150" cy="232" rx="46" ry="26" fill="url(#panza)"/>
+ <ellipse cx="108" cy="114" rx="26" ry="12" fill="#fff" opacity=".6" transform="rotate(-30 108 114)"/><circle cx="210" cy="216" r="6" fill="#fff" opacity=".4"/><circle cx="92" cy="210" r="4" fill="#fff" opacity=".35"/>
+ <ellipse cx="124" cy="160" rx="14.9" ry="18.4" fill="#101B32"/><circle cx="119.4" cy="153.1" r="6.3" fill="#fff"/><circle cx="129.8" cy="165.8" r="2.9" fill="#fff"/><ellipse cx="178" cy="160" rx="14.9" ry="18.4" fill="#101B32"/><circle cx="173.4" cy="153.1" r="6.3" fill="#fff"/><circle cx="183.8" cy="165.8" r="2.9" fill="#fff"/><ellipse cx="98" cy="188" rx="14" ry="8" fill="#E8432A" opacity=".4"/><ellipse cx="204" cy="188" rx="14" ry="8" fill="#E8432A" opacity=".4"/><path d="M136,186 Q151,202 166,186" fill="none" stroke="#101B32" stroke-width="5" stroke-linecap="round"/>
+</g>
+</svg>
+      <!-- /MASCOTA -->
+    </div>
+    <div class="puntos"><i></i><i></i><i></i></div>
+    <p>Cargando</p>
+  </div>
   <!--
     You can customize the "flutter_bootstrap.js" script.
     This is useful to provide a custom configuration to the Flutter loader
